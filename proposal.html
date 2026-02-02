@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Question 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI,system-ui;
+}
+body{
+  height:100vh;
+  background:radial-gradient(circle at top,#ffb3da,#ff4fa3,#8a003f);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  padding:30px;
+  width:90%;
+  max-width:420px;
+  border-radius:28px;
+  text-align:center;
+  box-shadow:0 35px 80px rgba(255,45,111,.45);
+}
+
+h1{color:#ff2d6f;margin-bottom:10px;}
+p{color:#555;margin-bottom:25px;font-size:15px;}
+
+.buttons{
+  position:relative;
+  height:160px;
+}
+
+button{
+  padding:14px 26px;
+  border:none;
+  border-radius:999px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff2d6f;
+  color:white;
+}
+
+#no{
+  position:absolute;
+  background:#f1f1f1;
+  left:60%;
+  top:60%;
+}
+
+/* SAD EMOJI */
+.sad{
+  position:absolute;
+  font-size:40px; /* ≈ 2cm */
+  animation:sad 1.5s ease forwards;
+  pointer-events:none;
+}
+@keyframes sad{
+  to{
+    transform:translateY(-60px);
+    opacity:0;
+  }
+}
+
+/* YES POPUP */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+
+.popup{
+  background:white;
+  padding:30px;
+  border-radius:26px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  animation:pop .5s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.7);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+.popup h2{color:#ff2d6f;margin-bottom:12px;}
+.popup p{color:#555;font-size:17px;line-height:1.5;}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Just One Question 💖</h1>
+  <p>Will you choose me and walk with me into a beautiful forever?</p>
+
+  <div class="buttons" id="box">
+    <button id="yes">Yes 💞</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<!-- YES POPUP -->
+<div class="overlay" id="overlay">
+  <div class="popup">
+    <h2>Thank you cutie 💕</h2>
+    <p>
+      Thank you for coming into my life.  
+      You make everything brighter and more beautiful.  
+      I’m really grateful for you 💖
+    </p>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const box = document.getElementById("box");
+const overlay = document.getElementById("overlay");
+
+const emojis = ["😢","💔","🥺","😞","😔"];
+const words = [
+  "Think again",
+  "Are you sure?",
+  "Please say yes",
+  "One more chance?",
+  "Don’t break my heart",
+  "Give me a chance"
+];
+
+let angle = 0;
+
+function moveNo(){
+  const yesRect = yesBtn.getBoundingClientRect();
+  const boxRect = box.getBoundingClientRect();
+
+  const cx = yesRect.left - boxRect.left + yesRect.width/2;
+  const cy = yesRect.top  - boxRect.top  + yesRect.height/2;
+
+  const radius = 95; // ≈ 5cm
+  angle += Math.PI / 3;
+
+  let x = cx + radius * Math.cos(angle);
+  let y = cy + radius * Math.sin(angle);
+
+  x = Math.max(0, Math.min(x, box.clientWidth - noBtn.offsetWidth));
+  y = Math.max(0, Math.min(y, box.clientHeight - noBtn.offsetHeight));
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top  = y + "px";
+
+  // change text
+  noBtn.innerText = words[Math.floor(Math.random()*words.length)];
+
+  // sad emoji
+  const e = document.createElement("div");
+  e.className = "sad";
+  e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left = (boxRect.left + x) + "px";
+  e.style.top  = (boxRect.top + y - 10) + "px";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),1500);
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+yesBtn.addEventListener("click", ()=>{
+  overlay.style.display = "flex";
+});
+</script>
+
+</body>
+</html>
